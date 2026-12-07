@@ -9,6 +9,7 @@
 [![Vue 3](https://img.shields.io/badge/Vue_3-4FC08D?style=for-the-badge&logo=vue.js&logoColor=white)](https://vuejs.org)
 [![.NET 9](https://img.shields.io/badge/.NET_9-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com)
 [![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
+[![CI](https://github.com/Isaacjesusacevedo/SistemaIndustrial/actions/workflows/ci.yml/badge.svg)](https://github.com/Isaacjesusacevedo/SistemaIndustrial/actions/workflows/ci.yml)
 
 **Reemplaza 5 años de planillas Excel manuales con un sistema web en tiempo real.**
 
