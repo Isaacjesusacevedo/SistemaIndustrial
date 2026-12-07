@@ -1,0 +1,56 @@
+# Integración continua: compila el backend, corre los tests y compila el frontend
+# en cada push o pull request a main.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (.NET 9 · build + tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Restore
+        run: dotnet restore SistemaIndustrial.sln
+
+      - name: Build
+        run: dotnet build SistemaIndustrial.sln --no-restore -c Release
+
+      - name: Test
+        run: dotnet test SistemaIndustrial.sln --no-build -c Release --verbosity normal
+
+  frontend:
+    name: Frontend (Vue 3 · build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: Frontend/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
