@@ -134,7 +134,7 @@ SistemaIndustrial/
 
 ## Capturas
 
-> TODO: subir las capturas a `Docs/screenshots/`.
+> Capturas de la [demo pública](https://sistema-industrial-teal.vercel.app/semanas) (datos de ejemplo).
 
 ### Dashboard
 ![Dashboard](./Docs/screenshots/dashboard.png)
